@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
-  FaSmile,
-  FaMeh,
-  FaFrown,
-  FaGrin,
-  FaSadTear,
   FaPlus,
   FaTrash,
 } from "react-icons/fa";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { auth, db } from "../../config/firebase";
 import "./journalPage.css";
 import Header from "../header/Header";
+
+const MOODS = [
+  "happy", "productive", "inspired", "calm", "neutral", 
+  "sad", "tired", "sick", "stressed", "angry"
+];
 
 const JournalPage = () => {
   const { date } = useParams();
@@ -19,45 +21,83 @@ const JournalPage = () => {
   const [notes, setNotes] = useState([]);
   const [newNote, setNewNote] = useState("");
   const [showNewNoteInput, setShowNewNoteInput] = useState(false);
-  const [mood, setMood] = useState(3);
+  const [mood, setMood] = useState("");
   const [habits, setHabits] = useState([]);
   const [newHabit, setNewHabit] = useState("");
   const [showNewHabitInput, setShowNewHabitInput] = useState(false);
   const [editingHabitIndex, setEditingHabitIndex] = useState(null);
-  const [editingNoteIndex, setEditingNoteIndex] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const MAX_CHARACTERS = 69; // Set your desired character limit here
+  const MAX_CHARACTERS = 69; 
 
-  useEffect(() => {
-    const savedEntry = localStorage.getItem(date);
-    const savedNotes = JSON.parse(localStorage.getItem(`${date}_notes`)) || [];
-    const savedMood = localStorage.getItem(`${date}_mood`);
-    const savedHabits =
-      JSON.parse(localStorage.getItem(`${date}_habits`)) || [];
-
-    if (savedEntry) {
-      setJournalEntry(savedEntry);
-    }
-    setNotes(savedNotes);
-    if (savedMood) {
-      setMood(Number(savedMood));
-    }
-    setHabits(savedHabits);
-  }, [date]);
+  const user = auth.currentUser;
 
   useEffect(() => {
-    // Auto-resize textarea
-    document.querySelectorAll('.note-input').forEach(textarea => {
-      textarea.style.height = 'auto'; // Reset height to auto to measure scrollHeight
-      textarea.style.height = `${textarea.scrollHeight}px`; // Set height to scrollHeight
-    });
-  }, [notes]);
+    const fetchData = async () => {
+      if (!user) return;
+      setLoading(true);
+      try {
+        const docRef = doc(db, "users", user.uid, "journals", date);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          setJournalEntry(data.entry || "");
+          setNotes(data.notes || []);
+          setMood(data.mood || "");
+          setHabits(data.habits || []);
+        } else {
+            // checking local storage for migration or just empty
+             const savedEntry = localStorage.getItem(date);
+             if (savedEntry) {
+                 // simple migration for the main entry if it exists locally but not remotely
+                 // This is optional but nice. I'll just leave it empty if not found in Firestore to respect "migration" command strictly 
+                 // actually the user said "saves into firestore instead of local storage", implies new behavior.
+             }
+        }
+      } catch (error) {
+        console.error("Error fetching journal data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [date, user]);
+
+  useEffect(() => {
+     // Auto-resize textarea
+     document.querySelectorAll('.note-input').forEach(textarea => {
+       textarea.style.height = 'auto'; 
+       textarea.style.height = `${textarea.scrollHeight}px`; 
+     });
+   }, [notes]);
+
+  const saveToFirestore = async (newData) => {
+    if (!user) return;
+    try {
+      const docRef = doc(db, "users", user.uid, "journals", date);
+      // We merge with existing state to ensure we don't overwrite other fields if we only pass partial update
+      // But here we construct the full object from state + newData
+      const currentData = {
+        entry: journalEntry,
+        notes,
+        mood,
+        habits,
+        date, // helpful to verify date
+        ...newData
+      };
+      await setDoc(docRef, currentData, { merge: true });
+    } catch (error) {
+      console.error("Error saving to Firestore:", error);
+    }
+  };
 
   const handleAddNote = () => {
     if (newNote.trim()) {
       const updatedNotes = [...notes, newNote.trim()];
       setNotes(updatedNotes);
-      localStorage.setItem(`${date}_notes`, JSON.stringify(updatedNotes));
+      saveToFirestore({ notes: updatedNotes });
     }
     setNewNote("");
     setShowNewNoteInput(false);
@@ -73,7 +113,7 @@ const JournalPage = () => {
     if (notes[index].trim() === "") {
       handleRemoveNote(index);
     } else {
-      localStorage.setItem(`${date}_notes`, JSON.stringify(notes));
+      saveToFirestore({ notes });
     }
   };
 
@@ -86,19 +126,19 @@ const JournalPage = () => {
   const handleRemoveNote = (index) => {
     const updatedNotes = notes.filter((_, i) => i !== index);
     setNotes(updatedNotes);
-    localStorage.setItem(`${date}_notes`, JSON.stringify(updatedNotes));
+    saveToFirestore({ notes: updatedNotes });
   };
 
   const handleAddHabit = () => {
     if (newHabit.trim()) {
       if (newHabit.trim().length <= MAX_CHARACTERS) {
-        if (habits.length < 9) { // Check if there are fewer than 9 habits
+        if (habits.length < 9) { 
           const updatedHabits = [
             ...habits,
             { text: newHabit.trim(), completed: false },
           ];
           setHabits(updatedHabits);
-          localStorage.setItem(`${date}_habits`, JSON.stringify(updatedHabits));
+          saveToFirestore({ habits: updatedHabits });
           setNewHabit("");
           setShowNewHabitInput(false);
         } else {
@@ -118,35 +158,18 @@ const JournalPage = () => {
       i === index ? { ...habit, completed: !habit.completed } : habit
     );
     setHabits(updatedHabits);
-    localStorage.setItem(`${date}_habits`, JSON.stringify(updatedHabits));
+    saveToFirestore({ habits: updatedHabits });
   };
 
   const handleRemoveHabit = (index) => {
     const updatedHabits = habits.filter((_, i) => i !== index);
     setHabits(updatedHabits);
-    localStorage.setItem(`${date}_habits`, JSON.stringify(updatedHabits));
+    saveToFirestore({ habits: updatedHabits });
   };
 
-  const handleMoodClick = (num) => {
-    setMood(num);
-    localStorage.setItem(`${date}_mood`, num);
-  };
-
-  const renderMoodIcon = (num) => {
-    switch (num) {
-      case 1:
-        return <FaGrin />;
-      case 2:
-        return <FaSmile />;
-      case 3:
-        return <FaMeh />;
-      case 4:
-        return <FaFrown />;
-      case 5:
-        return <FaSadTear />;
-      default:
-        return null;
-    }
+  const handleMoodClick = (selectedMood) => {
+    setMood(selectedMood);
+    saveToFirestore({ mood: selectedMood });
   };
 
   const handleHabitEdit = (index) => {
@@ -168,7 +191,7 @@ const JournalPage = () => {
       if (habits[index].text.trim() === "") {
         handleRemoveHabit(index);
       } else {
-        localStorage.setItem(`${date}_habits`, JSON.stringify(habits));
+        saveToFirestore({ habits });
       }
       setEditingHabitIndex(null);
     }
@@ -181,20 +204,21 @@ const JournalPage = () => {
   };
 
   const handleJournalEntryChange = (value) => {
-    if (value.trim() !== "") {
-      setJournalEntry(value);
-    } else {
-      alert("Journal entry cannot be empty.");
-    }
+    setJournalEntry(value);
   };
 
   const handleJournalEntryBlur = () => {
-    if (journalEntry.trim() === "") {
-      alert("Journal entry cannot be empty.");
-    } else {
-      localStorage.setItem(date, journalEntry);
-    }
+      saveToFirestore({ entry: journalEntry });
   };
+
+  if (loading) {
+      return (
+          <div className="whole-page">
+            <Header />
+            <div className="loading-container" style={{display:'flex', justifyContent:'center', marginTop:'50px'}}>Loading...</div>
+          </div>
+      )
+  }
 
   return (
     <div className="whole-page">
@@ -205,8 +229,8 @@ const JournalPage = () => {
             value={journalEntry}
             onChange={(e) => handleJournalEntryChange(e.target.value)}
             onBlur={handleJournalEntryBlur}
-            rows="10"
-            cols="30"
+            placeholder="Title / Summary..."
+            className="entry-title-input"  
           />
           <h3>Journal Entry for {date}</h3>
         </div>
@@ -270,15 +294,15 @@ const JournalPage = () => {
           <div className="column mood-habits-section">
             <div className="mood-tracker">
               <label className="heading">Mood Tracker</label>
-              <div className="mood-icons">
-                {[1, 2, 3, 4, 5].map((num) => (
-                  <span
-                    key={num}
-                    className={`mood-icon ${mood === num ? "selected" : ""}`}
-                    onClick={() => handleMoodClick(num)}
+              <div className="mood-grid">
+                {MOODS.map((m) => (
+                  <button
+                    key={m}
+                    className={`mood-chip ${mood === m ? "selected" : ""}`}
+                    onClick={() => handleMoodClick(m)}
                   >
-                    {renderMoodIcon(num)}
-                  </span>
+                    {m}
+                  </button>
                 ))}
               </div>
             </div>

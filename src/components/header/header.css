@@ -3,12 +3,27 @@
   background-color: var(--secondary);
   padding: 10px 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
 }
 
 .navbar-content {
   display: flex;
-  justify-content: center;
+  justify-content: center; 
   align-items: center;
+}
+
+.logout-icon {
+  position: absolute;
+  right: 20px;            
+  font-size: var(--h2-font-size);
+  color: var(--primary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.logout-icon:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
 }
 
 .navbar-content img {
