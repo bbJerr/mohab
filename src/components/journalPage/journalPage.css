@@ -1,0 +1,339 @@
+.whole-page {
+  min-height: 100vh;
+}
+
+.journal-page {
+  padding: 20px 50px;
+  font-family: Arial, sans-serif;
+}
+
+.journal-content {
+  display: flex;
+  flex-direction: row;
+  gap: 80px;
+}
+
+.journal-title {
+  margin-bottom: 20px; /* Adjust spacing as needed */
+  color: var(--text-primary);
+}
+
+.journal-title input {
+  width: 100%; /* Adjust width as needed */
+  margin: 0 auto; /* Center horizontally */
+  display: block;
+  background-color: transparent;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.journal-title input:focus {
+  cursor: default;
+}
+
+.journal-title h3 {
+  margin: 0.5rem 0 3rem 0; 
+  font-weight: 500;
+} 
+
+.heading {
+  font-size: 2rem;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+/* Columns */
+.column {
+  flex: 1;
+}
+
+.notes-section {
+  flex: 1;
+}
+
+.mood-habits-section {
+  flex: 1;
+}
+
+/* Notes Section */
+.notes-section {
+  border-radius: 10px;
+  background-color: var(--primary);
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  min-height: 70vh;
+}
+
+.notes-section textarea {
+  width: 100%;
+  padding: 10px 30px 10px 10px;
+  box-sizing: border-box;
+  resize: none;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  background-color: #e7e0d1;
+  border-radius: 10px;
+
+}
+
+.notes-section textarea:hover {
+  background-color: #f0e9d9;
+}
+
+.notes-section textarea:focus {
+  border: 1px solid #aa9b8f;
+  background-color: var(--background);
+}
+
+.notes-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.notes-section li {
+  padding: 0 10px 10px 10px;
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.notes-section input.note-input {
+  flex: 1;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.note-item {
+  position: relative;
+}
+
+/* Container for input and trash icon */
+.note-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.trash-icon {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #888;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.note-input-container:hover .trash-icon {
+  opacity: 1;
+}
+
+.trash-icon:hover {
+  color: #ee6a6a;
+}
+
+/* Mood Tracker */
+.mood-tracker {
+  margin-bottom: 5rem;
+}
+
+.mood-icons {
+  display: flex;
+  justify-content: space-around;
+  color: var(--primary);
+  font-size: 5rem;
+}
+
+.mood-icon {
+  cursor: pointer;
+}
+
+.mood-icon.selected {
+  color: var(--text-primary);
+}
+
+
+/* Habit Tracker */
+.habit-tracker ul {
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.habit-tracker li {
+  background-color: var(--primary);
+  border-radius: 10px;
+  max-width: 19rem;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 8.4rem;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  word-break: break-word;
+  hyphens: auto;
+  box-sizing: border-box;
+}
+
+.habit-tracker li input[type="checkbox"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  appearance: none;
+  background-color: #fff;
+  border: 2px solid var(--text-primary);
+  border-radius: 4px;
+  outline: none;
+}
+
+.habit-tracker li input[type="checkbox"]:checked::before {
+  content: "✔";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.habit-tracker li input[type="checkbox"]::before {
+  content: "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-habit-icon {
+  cursor: pointer;
+}
+
+/* Textarea in Habit Tracker */
+.habit-input,
+.habit-tracker textarea[type="text"] {
+  width: 100%;
+  height: 100%;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background-color: transparent;
+  resize: none;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.habit-tracker li .trash-icon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  cursor: pointer;
+  color: #888;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.habit-tracker li:hover .trash-icon {
+  opacity: 1;
+}
+
+.habit-tracker li .trash-icon:hover {
+  color: #ee6a6a;
+}
+
+.btn-2 {
+  display: inline-block;
+  padding: 1rem 1.8rem;
+  background-color: var(--secondary);
+  font-size: 1.2rem;
+  border-radius: 4rem;
+  color: var(--primary);
+  border: 2px solid transparent;
+  letter-spacing: 0.05rem;
+  font-weight: 600;
+  transition: 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 0.5rem 0.5rem 0 0;
+}
+
+.btn-2:hover span {
+  color: var(--secondary);
+}
+
+.btn-2:hover {
+  transform: scale(1.05);
+  background: var(--primary);
+  color: var(--text-primary);
+  border: 2px solid var(--text-primary);
+  filter: drop-shadow(0 0 15px var(--text-primary));
+}
+
+
+@media (max-width: 768px) {
+  
+  .journal-page {
+    padding: 20px;
+  }
+
+  .journal-content {
+    flex-direction: column;
+  }
+
+  .journal-title input {
+    font-size: 1.5rem; /* Adjust font size on mobile */
+    text-align: center;
+  }
+
+  .journal-title h3 {
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .heading {
+    font-size: 1.5rem; /* Adjust font size on mobile */
+    text-align: center;
+  }
+
+  .notes-section {
+    padding: 20px 10px;
+  }
+
+  .notes-section,
+  .mood-habits-section {
+    min-height: auto; /* Adjust height as needed */
+  }
+
+  .notes-section textarea,
+  .habit-input,
+  .habit-tracker textarea[type="text"] {
+    font-size: 1rem; /* Adjust font size on mobile */
+  }
+
+  .habit-tracker ul {
+    grid-template-columns: 1fr; /* Single column for habits on mobile */
+  }
+  
+  .journal-title input {
+    font-size: 1.5rem; /* Adjust font size for mobile */
+  }
+
+  .mood-icons {
+    font-size: 3rem;
+  }
+
+  .btn-2 {
+    font-size: 1rem; /* Adjust button font size for mobile */
+    padding: 0.8rem 1.5rem; /* Adjust padding for mobile */
+    margin: 1rem auto; /* Center the button horizontally */
+    display: block;
+  }
+}
