@@ -2,15 +2,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap");
 
 /*============ CSS VARIABLES ============*/
+/*Base variables and Light Theme (Default)*/
 :root {
-  /*========== Colors ==========*/
-  --text-primary: #48392e;
-  --text-secondary: #000000bd;
-  --background: #f5f3ef;
-  --primary: #d1c9b9;
-  --secondary: #636356;
-  --error: #b61e13;
-
   /*========== Font and Typography ==========*/
   --main-font: "Fraunces";
   --transition-speed: 600ms;
@@ -19,6 +12,24 @@
   --h3-font-size: 1.5rem;
   --h4-font-size: 1.25rem;
   --h5-font-size: 1rem;
+}
+
+[data-theme="light"] {
+  --text-primary: #48392e;
+  --text-secondary: #000000bd;
+  --background: #f5f3ef;
+  --primary: #d1c9b9;
+  --secondary: #636356;
+  --error: #b61e13;
+}
+
+[data-theme="dark"] {
+  --text-primary: #e6e1d8;
+  --text-secondary: #d1c9b9;
+  --background: #1e1e1e;
+  --primary: #2d2d2d;
+  --secondary: #a89f91;
+  --error: #cf6679;
 }
 
 /*============ BASE ============*/

@@ -28,13 +28,11 @@ const HomePage = () => {
         const eventsFromFirestore = [];
         querySnapshot.forEach((doc) => {
           const data = doc.data();
-          // Assuming the document ID is the date, or data.date holds the date
-          // The structure in JournalPage uses doc ID as date
           const date = doc.id; 
-          if (data.entry || data.mood) { // Only show if there's content
+          if (data.entry || data.mood) { 
              eventsFromFirestore.push({
                id: date,
-               title: data.entry || "Mood Log", // Show entry title or fallback
+               title: data.entry || "Mood Log", 
                start: date,
                end: date,
              });
@@ -50,8 +48,6 @@ const HomePage = () => {
   }, [user]);
 
   const handleEventClick = (info) => {
-    // startStr usually has T00:00:00 or similar if allDay, but let's be safe
-    // Since we save as YYYY-MM-DD, the ID should be reliable too
     const eventDate = info.event.id; 
     
     if (isDeleteMode) {
@@ -65,15 +61,9 @@ const HomePage = () => {
   const handleDateClick = (info) => {
     if (isDeleteMode) return;
     
-    // check if event exists
     const existingEvent = events.find(e => e.start === info.dateStr);
 
     if (existingEvent) {
-       // Navigate directly if exists? 
-       // The original code alerted "A journal entry already exists". 
-       // But usually clicking a date on calendar should open it.
-       // The original logic required the user to click the *event* to open, and date click was only for *new*.
-       // I'll keep original behavior: alert if exists.
       alert("A journal entry already exists for this date. Click the event to view/edit.");
     } else {
       setSelectedDate(info.dateStr);

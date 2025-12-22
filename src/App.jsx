@@ -5,7 +5,10 @@ import { auth } from "./config/firebase";
 import AuthPage from "./components/auth/Auth";
 import HomePage from "./components/homePage/HomePage";
 import JournalPage from "./components/journalPage/JournalPage";
+import DashboardPage from "./components/dashboard/Dashboard";
+import ResourcesPage from "./components/resources/Resources";
 import { LandingPage } from "./components/landingPage/LandingPage";
+import { ThemeProvider } from "./context/ThemeContext";
 import "./App.css";
 
 const App = () => {
@@ -33,21 +36,29 @@ const App = () => {
     );
   }
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route 
-        path="/auth" 
-        element={<AuthPage setIsAuth={setIsAuth} />} 
-        />
-        <Route path="/home" 
-        element={isAuth ? <HomePage /> : <Navigate to="/auth" />} 
-        />
-        <Route path="/journal/:date" 
-        element={isAuth ? <JournalPage /> : <Navigate to="/auth" />} 
-        />
-      </Routes>
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route 
+          path="/auth" 
+          element={<AuthPage setIsAuth={setIsAuth} />} 
+          />
+          <Route path="/home" 
+          element={isAuth ? <HomePage /> : <Navigate to="/auth" />} 
+          />
+          <Route path="/journal/:date" 
+          element={isAuth ? <JournalPage /> : <Navigate to="/auth" />} 
+          />
+          <Route path="/dashboard" 
+          element={isAuth ? <DashboardPage /> : <Navigate to="/auth" />} 
+          />
+          <Route path="/resources" 
+          element={isAuth ? <ResourcesPage /> : <Navigate to="/auth" />} 
+          />
+        </Routes>
+      </Router>
+    </ThemeProvider>
   );
 };
 

@@ -1,20 +1,44 @@
 .navbar {
   width: 100%;
   background-color: var(--secondary);
-  padding: 10px 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 20px 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 2;
 }
 
 .navbar-content {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* centers the logo */
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   align-items: center;
+  z-index: 1;
+}
+
+.nav-icon-link {
+  color: var(--primary);
+  font-size: var(--h2-font-size);
+  transition: 0.2s ease;
+}
+
+.nav-icon-link:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
 }
 
 .logout-icon {
-  position: absolute;
-  right: 20px;            
   font-size: var(--h2-font-size);
   color: var(--primary);
   cursor: pointer;
@@ -29,4 +53,41 @@
 .navbar-content img {
   height: 70px;
   width: auto;
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: var(--h2-font-size);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .navbar-left, .navbar-right {
+    gap: 15px;
+  }
+
+  /* Optimize logo size for mobile */
+  .navbar-content img {
+    height: 50px;
+  }
+
+  /* Make icons smaller on mobile */
+  .nav-icon-link, 
+  .logout-icon,
+  .theme-toggle {
+      font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+  
+  .navbar-content img {
+    height: 40px;
+  }
 }
