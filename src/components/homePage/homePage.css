@@ -1,12 +1,12 @@
 .homepage {
   background-color: var(--primary) !important;
   min-height: 100vh;
+  padding: 20px;
 }
 
 .button-container {
   display: flex;
   justify-content: flex-end;
-  padding: 0 1rem;
 }
 
 .delete-button {
@@ -52,11 +52,14 @@
 }
 
 .fc-media-screen {
-  margin: 0 5rem !important;
+  margin: 0 auto !important;
+  width: 95%;
+  max-width: 1600px;
 }
 
 .fc-toolbar-title {
   font-size: 3rem !important;
+  color: var(--text-primary);
 }
 
 .fc-day {
@@ -64,7 +67,7 @@
 }
 
 .fc-day-today {
-  background-color: #beb39d !important;
+  background-color: var(--primary) !important;
 }
 
 .fc-today-button {
@@ -188,3 +191,12 @@
     min-height: 80vh;
   }
 }
+
+/* Fix for mobile width */
+@media screen and (max-width: 576px) {
+  .fc-media-screen {
+    width: 100%;
+    margin: 0 !important;
+  }
+}
+

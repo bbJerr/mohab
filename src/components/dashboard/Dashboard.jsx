@@ -70,13 +70,8 @@ const Dashboard = () => {
                     });
                 });
 
-                // Sort by date
-                // Sort by date
                 entries.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-                // --- NEW STATS CALCULATIONS ---
-
-                // 1. Current Streak
                 let currentStreak = 0;
                 if (entries.length > 0) {
                     const today = new Date();
@@ -102,7 +97,6 @@ const Dashboard = () => {
                     }
                 }
 
-                // 2. Pattern Detection (Best Days)
                 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
                 const weekdayStats = days.map(() => ({ moodSum: 0, moodCount: 0, habitSum: 0, habitCount: 0 }));
 
@@ -214,7 +208,7 @@ const Dashboard = () => {
                                     <Line 
                                         type="monotone" 
                                         dataKey="moodScore" 
-                                        stroke="#8884d8" 
+                                        stroke="#7c6758ff" 
                                         activeDot={{ r: 8 }} 
                                         name="Mood Score (1-5)"
                                         strokeWidth={2}
@@ -253,7 +247,7 @@ const Dashboard = () => {
                                     <YAxis yAxisId="right" orientation="right" domain={[0, 100]} label={{ value: 'Habits %', angle: 90, position: 'insideRight' }} />
                                     <Tooltip contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }} />
                                     <Legend />
-                                    <Area yAxisId="left" type="monotone" dataKey="moodScore" fill="#8884d8" stroke="#8884d8" fillOpacity={0.3} name="Mood Score" />
+                                    <Area yAxisId="left" type="monotone" dataKey="moodScore" fill="#7c6758ff" stroke="#7c6758ff" fillOpacity={0.3} name="Mood Score" />
                                     <Line yAxisId="right" type="monotone" dataKey="habitCompletion" stroke="#82ca9d" strokeWidth={2} name="Habit %" />
                                 </ComposedChart>
                             </ResponsiveContainer>

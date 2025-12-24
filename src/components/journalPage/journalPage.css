@@ -14,18 +14,19 @@
 }
 
 .journal-title {
-  margin-bottom: 20px; /* Adjust spacing as needed */
+  margin-bottom: 20px; 
   color: var(--text-primary);
 }
 
 .journal-title input {
-  width: 100%; /* Adjust width as needed */
-  margin: 0 auto; /* Center horizontally */
+  width: 100%; 
+  margin: 0 auto; 
   display: block;
   background-color: transparent;
   font-size: 2rem;
   font-weight: bold;
   cursor: pointer;
+  color: var(--text-primary);
 }
 
 .journal-title input:focus {
@@ -42,9 +43,9 @@
   text-transform: uppercase;
   display: block;
   margin-bottom: 2rem;
+  color: var(--text-primary);
 }
 
-/* Columns */
 .column {
   flex: 1;
 }
@@ -74,7 +75,7 @@
   font-size: 1.2rem;
   color: var(--text-primary);
   overflow: hidden;
-  background-color: #e7e0d1;
+  background-color: var(--background);
   border-radius: 10px;
 
 }
