@@ -40,20 +40,30 @@ const JournalPage = () => {
         const docRef = doc(db, "users", user.uid, "journals", date);
         const docSnap = await getDoc(docRef);
 
+        let journalData = {};
         if (docSnap.exists()) {
-          const data = docSnap.data();
-          setJournalEntry(data.entry || "");
-          setNotes(data.notes || []);
-          setMood(data.mood || "");
-          setHabits(data.habits || []);
+          journalData = docSnap.data();
+        }
+
+        setJournalEntry(journalData.entry || "");
+        setNotes(journalData.notes || []);
+        setMood(journalData.mood || "");
+
+        if (journalData.habits && journalData.habits.length > 0) {
+          setHabits(journalData.habits);
         } else {
-            // checking local storage for migration or just empty
-             const savedEntry = localStorage.getItem(date);
-             if (savedEntry) {
-                 // simple migration for the main entry if it exists locally but not remotely
-                 // This is optional but nice. I'll just leave it empty if not found in Firestore to respect "migration" command strictly 
-                 // actually the user said "saves into firestore instead of local storage", implies new behavior.
-             }
+          // Load default habits if no habits on this specific day
+          const userRef = doc(db, "users", user.uid);
+          const userSnap = await getDoc(userRef);
+          if (userSnap.exists() && userSnap.data().defaultHabits) {
+            const defaults = userSnap.data().defaultHabits.map((h) => ({
+              text: `${h.emoji} ${h.text}`,
+              completed: false,
+            }));
+            setHabits(defaults);
+          } else {
+            setHabits([]);
+          }
         }
       } catch (error) {
         console.error("Error fetching journal data:", error);

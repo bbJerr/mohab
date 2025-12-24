@@ -60,6 +60,28 @@ const AuthPage = (props) => {
         }
     }, [isLockedOut]);
 
+    useEffect(() => {
+        document.documentElement.style.setProperty('--sidebar-width', '0px');
+        return () => {
+             document.documentElement.style.setProperty('--sidebar-width', '80px');
+        }
+    }, []);
+
+    const checkHabitsAndRedirect = async (user) => {
+        try {
+            const userRef = doc(db, 'users', user.uid);
+            const userDoc = await getDoc(userRef);
+            if (userDoc.exists() && userDoc.data().defaultHabits) {
+                window.location.assign("/home");
+            } else {
+                window.location.assign("/habit-setup");
+            }
+        } catch (error) {
+            console.error("Error checking habits:", error);
+            window.location.assign("/home"); // Fallback
+        }
+    };
+
     const handleAuth = async () => {
         if (!isRegistering && isLockedOut) {
             setError(`Too many failed attempts. Please try again in ${lockoutTimer} seconds.`);
@@ -89,7 +111,7 @@ const AuthPage = (props) => {
                     const userRef = doc(db, 'users', user.uid);
                     await setDoc(userRef, { name, email });
                     setIsAuth(true);
-                    window.location.assign("/home");
+                    window.location.assign("/habit-setup"); // New users always go to setup
                 }
             } catch (error) {
                 console.error("Error during authentication:", error.message);
@@ -100,7 +122,7 @@ const AuthPage = (props) => {
                 const userCredential = await signInWithEmailAndPassword(auth, email, password);
                 const user = userCredential.user;
                 setIsAuth(true);
-                window.location.assign("/home");
+                await checkHabitsAndRedirect(user);
             } catch (error) {
                 console.error("Error during authentication:", error.message);
                 setError(getErrorMessage(error.code));
@@ -125,10 +147,16 @@ const AuthPage = (props) => {
 
             if (!userDoc.exists()) {
                 await setDoc(userRef, { name: user.displayName || 'Anonymous', email: user.email });
+                setIsAuth(true);
+                window.location.assign("/habit-setup");
+            } else {
+                setIsAuth(true);
+                if (userDoc.data().defaultHabits) {
+                    window.location.assign("/home");
+                } else {
+                    window.location.assign("/habit-setup");
+                }
             }
-
-            setIsAuth(true);
-            window.location.assign("/home");
         } catch (error) {
             console.error("Error signing in with Google:", error.message);
             setError(getErrorMessage(error.code)); 
@@ -152,7 +180,7 @@ const AuthPage = (props) => {
 
     return (
         <>
-            <Header showLogout={false} />
+
             <div className="grid-background">
                 <div className="register-container">
                     <h1>{isRegistering ? "Join Us" : "Sign In"}</h1>

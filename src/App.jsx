@@ -11,6 +11,8 @@ import { LandingPage } from "./components/landingPage/LandingPage";
 import { ThemeProvider } from "./context/ThemeContext";
 import "./App.css";
 
+import HabitSetup from "./components/auth/HabitSetup";
+
 const App = () => {
   const [isAuth, setIsAuth] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -46,6 +48,9 @@ const App = () => {
           />
           <Route path="/home" 
           element={isAuth ? <HomePage /> : <Navigate to="/auth" />} 
+          />
+          <Route path="/habit-setup"
+          element={isAuth ? <HabitSetup /> : <Navigate to="/auth" />}
           />
           <Route path="/journal/:date" 
           element={isAuth ? <JournalPage /> : <Navigate to="/auth" />} 

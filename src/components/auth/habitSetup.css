@@ -1,0 +1,245 @@
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 100px 0; }
+}
+
+.habit-setup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('/grid.png');
+    background-size: contain;
+    animation: moveGrid 5s linear infinite;
+    padding: 2rem;
+    width: 100%;
+}
+
+.habit-setup-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.habit-setup-card h1 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.habit-setup-card p {
+    color: var(--secondary);
+    margin-bottom: 2rem;
+}
+
+.suggested-habits-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.habit-chip {
+    background: var(--background);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.habit-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--secondary);
+}
+
+.habit-chip.selected {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--background);
+    font-weight: 600;
+}
+
+.habit-emoji {
+    font-size: 1.2rem;
+}
+
+.custom-habit-section {
+    text-align: left;
+    margin-bottom: 2rem;
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+.custom-habit-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.custom-input-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Updated Emoji Picker Styles */
+.emoji-picker-btn {
+    width: 60px;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.emoji-picker-btn:hover {
+    background: #eee;
+}
+
+.emoji-picker-dropdown {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.emoji-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    justify-content: center;
+}
+
+.emoji-item {
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.emoji-item:hover {
+    background: #eee;
+}
+
+
+.text-input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.add-btn {
+    padding: 0.5rem 1rem;
+    background-color: var(--secondary);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background-color: var(--text-primary);
+}
+
+.selected-summary {
+    text-align: left;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--background);
+    border-radius: 8px;
+}
+
+.selected-summary h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.selected-summary ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.selected-summary li {
+    background: white;
+    padding: 0.5rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.selected-summary li:hover {
+    background-color: var(--error);
+    color: white;
+}
+
+.continue-button {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--text-primary);
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.continue-button:hover {
+    background-color: var(--secondary);
+}
+
+.error-message {
+    color: var(--error);
+    margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .habit-setup-card {
+    background: #333;
+}
+
+[data-theme="dark"] .habit-chip {
+    background: #444;
+    color: white;
+}
+
+[data-theme="dark"] .habit-chip.selected {
+    color: black;
+}
+
+[data-theme="dark"] .custom-habit-section {
+    background: #2a2a2a;
+}
