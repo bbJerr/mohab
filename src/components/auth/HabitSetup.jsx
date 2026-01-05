@@ -46,8 +46,8 @@ const HabitSetup = () => {
         if (selectedHabits.find(h => h.text === habit.text)) {
             setSelectedHabits(selectedHabits.filter(h => h.text !== habit.text));
         } else {
-            if (selectedHabits.length >= 9) {
-                setError("You can choose up to 9 habits.");
+            if (selectedHabits.length >= 8) {
+                setError("You can choose up to 8 habits.");
                 return;
             }
             setSelectedHabits([...selectedHabits, habit]);
@@ -70,8 +70,8 @@ const HabitSetup = () => {
             return;
         }
 
-        if (selectedHabits.length >= 9) {
-            setError("You can choose up to 9 habits.");
+        if (selectedHabits.length >= 8) {
+            setError("You can choose up to 8 habits.");
             return;
         }
 

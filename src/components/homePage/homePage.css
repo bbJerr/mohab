@@ -168,6 +168,18 @@
 
   .fc-header-toolbar {
     margin-bottom: 1rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Ensure toolbar chunks (left/center/right) are likewise centered or full width if needed */
+  .fc-toolbar-chunk {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
   }
 
   .fc-view-harness {
@@ -201,3 +213,28 @@
   }
 }
 
+
+/* Distinct style for Manage Habits button */
+.fc-manageHabits-button {
+  background-color: var(--text-primary) !important;
+  color: var(--background) !important;
+  font-weight: 700 !important;
+  margin-right: 1rem !important;
+  border-color: var(--text-primary) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.fc-manageHabits-button:hover {
+  background-color: var(--background) !important;
+  color: var(--text-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+@media screen and (max-width: 576px) {
+  .fc-manageHabits-button {
+    margin-right: 0.5rem !important;
+    font-size: 0.8rem !important;
+    padding: 0.5rem 1rem !important; 
+  }
+}

@@ -12,6 +12,7 @@ import LoadingGif from "../../images/mohab-loading.gif";
 import MoodItem from "./MoodItem";
 import HabitItem from "./HabitItem";
 
+
 import happyGif from "../../images/mood-gifs/happy.gif";
 import productiveGif from "../../images/mood-gifs/productive.gif";
 import inspiredGif from "../../images/mood-gifs/inspired.gif";
@@ -45,17 +46,10 @@ const JournalPage = () => {
   const { date } = useParams();
   const navigate = useNavigate();
   const [journalEntry, setJournalEntry] = useState("");
-  const [notes, setNotes] = useState([]);
-  const [newNote, setNewNote] = useState("");
-  const [showNewNoteInput, setShowNewNoteInput] = useState(false);
+  const [notes, setNotes] = useState(""); // Changed to string
   const [mood, setMood] = useState("");
   const [habits, setHabits] = useState([]);
-  const [newHabit, setNewHabit] = useState("");
-  const [showNewHabitInput, setShowNewHabitInput] = useState(false);
-  const [editingHabitIndex, setEditingHabitIndex] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const MAX_CHARACTERS = 69; 
 
   const user = auth.currentUser;
 
@@ -73,7 +67,14 @@ const JournalPage = () => {
         }
 
         setJournalEntry(journalData.entry || "");
-        setNotes(journalData.notes || []);
+        
+        // Handle backward compatibility for notes: it might be an array or string
+        if (Array.isArray(journalData.notes)) {
+             setNotes(journalData.notes.join('\n'));
+        } else {
+             setNotes(journalData.notes || "");
+        }
+
         setMood(journalData.mood || "");
 
         if (journalData.habits && journalData.habits.length > 0) {
@@ -102,26 +103,16 @@ const JournalPage = () => {
     fetchData();
   }, [date, user]);
 
-  useEffect(() => {
-     // Auto-resize textarea
-     document.querySelectorAll('.note-input').forEach(textarea => {
-       textarea.style.height = 'auto'; 
-       textarea.style.height = `${textarea.scrollHeight}px`; 
-     });
-   }, [notes]);
-
   const saveToFirestore = async (newData) => {
     if (!user) return;
     try {
       const docRef = doc(db, "users", user.uid, "journals", date);
-      // We merge with existing state to ensure we don't overwrite other fields if we only pass partial update
-      // But here we construct the full object from state + newData
       const currentData = {
         entry: journalEntry,
-        notes,
+        notes, // This will now save as a string
         mood,
         habits,
-        date, // helpful to verify date
+        date, 
         ...newData
       };
       await setDoc(docRef, currentData, { merge: true });
@@ -130,75 +121,17 @@ const JournalPage = () => {
     }
   };
 
-  const handleAddNote = () => {
-    if (newNote.trim()) {
-      const updatedNotes = [...notes, newNote.trim()];
-      setNotes(updatedNotes);
-      saveToFirestore({ notes: updatedNotes });
-    }
-    setNewNote("");
-    setShowNewNoteInput(false);
+  const handleNotesChange = (e) => {
+      setNotes(e.target.value);
   };
-
-  const handleNoteChange = (index, value) => {
-    const updatedNotes = [...notes];
-    updatedNotes[index] = value;
-    setNotes(updatedNotes);
-  };
-
-  const handleNoteBlur = (index) => {
-    if (notes[index].trim() === "") {
-      handleRemoveNote(index);
-    } else {
+  
+  const handleNotesBlur = () => {
       saveToFirestore({ notes });
-    }
-  };
-
-  const handleNoteKeyPress = (event, index) => {
-    if (event.key === "Enter") {
-      handleNoteBlur(index);
-    }
-  };
-
-  const handleRemoveNote = (index) => {
-    const updatedNotes = notes.filter((_, i) => i !== index);
-    setNotes(updatedNotes);
-    saveToFirestore({ notes: updatedNotes });
-  };
-
-  const handleAddHabit = () => {
-    if (newHabit.trim()) {
-      if (newHabit.trim().length <= MAX_CHARACTERS) {
-        if (habits.length < 9) { 
-          const updatedHabits = [
-            ...habits,
-            { text: newHabit.trim(), completed: false },
-          ];
-          setHabits(updatedHabits);
-          saveToFirestore({ habits: updatedHabits });
-          setNewHabit("");
-          setShowNewHabitInput(false);
-        } else {
-          alert("You can only create up to 9 habits.");
-        }
-      } else {
-        alert(`Habit text must be less than or equal to ${MAX_CHARACTERS} characters.`);
-      }
-    } else {
-      setShowNewHabitInput(false);
-      setNewHabit("");
-    }
   };
 
   const handleUpdateHabit = (index, updates) => {
     const updatedHabits = [...habits];
     updatedHabits[index] = { ...updatedHabits[index], ...updates };
-    setHabits(updatedHabits);
-    saveToFirestore({ habits: updatedHabits });
-  };
-
-  const handleRemoveHabit = (index) => {
-    const updatedHabits = habits.filter((_, i) => i !== index);
     setHabits(updatedHabits);
     saveToFirestore({ habits: updatedHabits });
   };
@@ -216,8 +149,6 @@ const JournalPage = () => {
       saveToFirestore({ entry: journalEntry });
   };
 
-
-
   if (loading) {
       return (
           <div className="whole-page">
@@ -234,71 +165,33 @@ const JournalPage = () => {
       <Header />
       <div className="journal-page">
         <div className="journal-title">
-          <input
-            value={journalEntry}
-            onChange={(e) => handleJournalEntryChange(e.target.value)}
-            onBlur={handleJournalEntryBlur}
-            placeholder="Title / Summary..."
-            className="entry-title-input"  
-          />
-          <h3>Journal Entry for {date}</h3>
+          <div className="title-text-wrapper" style={{flex: 1}}>
+            <input
+              value={journalEntry}
+              onChange={(e) => handleJournalEntryChange(e.target.value)}
+              onBlur={handleJournalEntryBlur}
+              placeholder="Title / Summary..."
+              className="entry-title-input"  
+            />
+            <h3>Journal Entry for {date}</h3>
+          </div>
+          <button onClick={() => navigate("/home")} className="btn-2">
+            Back to Calendar
+          </button>
         </div>
         <div className="journal-content">
           <div className="column notes-section">
             <label className="heading">My Notes</label>
-            <ul>
-              {notes.map((note, index) => (
-                <li key={index} className="note-item">
-                  <div className="note-input-container">
-                    <textarea
-                      value={note}
-                      onChange={(e) => handleNoteChange(index, e.target.value)}
-                      onBlur={() => handleNoteBlur(index)}
-                      onKeyPress={(e) => handleNoteKeyPress(e, index)}
-                      className="note-input"
-                    />
-                    <FaTrash
-                      size={20}
-                      onClick={() => handleRemoveNote(index)}
-                      className="trash-icon"
-                    />
-                  </div>
-                </li>
-              ))}
-              {showNewNoteInput && (
-                <li className="new-note-input">
-                  <textarea
-                    type="text"
-                    value={newNote}
-                    onChange={(e) => setNewNote(e.target.value)}
-                    placeholder="Add a new note"
-                    onBlur={() => {
-                      if (!newNote.trim()) {
-                        setShowNewNoteInput(false);
-                        return;
-                      }
-                      handleAddNote();
-                    }}
-                    onKeyPress={(e) => {
-                      if (e.key === "Enter") {
-                        if (!newNote.trim()) {
-                          setShowNewNoteInput(false);
-                          return;
-                        }
-                        handleAddNote();
-                      }
-                    }}
-                  />
-                </li>
-              )}
-              <li>
-                <FaPlus
-                  size={24}
-                  style={{ cursor: "pointer" }}
-                  onClick={() => setShowNewNoteInput(true)}
+            <div className="notepad-container">
+                <textarea
+                    value={notes}
+                    onChange={handleNotesChange}
+                    onBlur={handleNotesBlur}
+                    className="notepad-textarea"
+                    placeholder="Write your thoughts here..."
+                    spellCheck={false}
                 />
-              </li>
-            </ul>
+            </div>
           </div>
           <div className="column mood-habits-section">
             <div className="mood-tracker">
@@ -330,43 +223,13 @@ const JournalPage = () => {
                         habit={habitWrapper}
                         originalIndex={habitWrapper.originalIndex}
                         onUpdate={handleUpdateHabit}
-                        onDelete={handleRemoveHabit}
                     />
                 ))}
-
-                {showNewHabitInput && habits.length < 9 && (
-                   <div className="new-habit-wrapper">
-                    <textarea
-                      type="text"
-                      className="new-habit-area"
-                      value={newHabit}
-                      onChange={(e) => {
-                        if (e.target.value.length <= MAX_CHARACTERS) {
-                          setNewHabit(e.target.value);
-                        }
-                      }}
-                      placeholder="Emoji + Name..."
-                      onBlur={handleAddHabit}
-                      autoFocus
-                    />
-                   </div>
-                )}
-                {!showNewHabitInput && habits.length < 9 && (
-                  <div className="add-habit-btn-container">
-                    <FaPlus
-                      size={24}
-                      className="add-habit-icon"
-                      onClick={() => setShowNewHabitInput(true)}
-                    />
-                  </div>
-                )}
-              </div>
             </div>
           </div>
         </div>
-        <button onClick={() => navigate("/home")} className="btn-2">
-          Back to Calendar
-        </button>
+        </div>
+
       </div>
     </div>
   );

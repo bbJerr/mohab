@@ -1,18 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FaCheck, FaPen } from 'react-icons/fa';
+import { FaCheck } from 'react-icons/fa';
 
 const HabitItem = ({ 
   habit, 
   originalIndex,
-  onUpdate, 
-  onDelete
+  onUpdate 
 }) => {
   const [isRingHovered, setIsRingHovered] = useState(false);
   const [isCenterHovered, setIsCenterHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [internalProgress, setInternalProgress] = useState(habit.progress || (habit.completed ? 100 : 0));
-  const [isEditing, setIsEditing] = useState(false);
-  const [editText, setEditText] = useState("");
   const circleRef = useRef(null);
 
   const parseHabitText = (str) => {
@@ -93,22 +90,6 @@ const HabitItem = ({
     });
   };
 
-  const startEditing = () => {
-    setEditText(name);
-    setIsEditing(true);
-  };
-
-  const saveEdit = () => {
-    const newText = `${emoji} ${editText}`;
-    onUpdate(originalIndex, { text: newText });
-    setIsEditing(false);
-    setEditText("");
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') saveEdit();
-  };
-
   const renderCenterContent = () => {
     if (isDragging) {
         return (
@@ -141,8 +122,6 @@ const HabitItem = ({
   return (
     <div 
       className={`habit-circle-item ${habit.completed ? 'completed' : ''}`}
-      onContextMenu={(e) => { e.preventDefault(); onDelete(originalIndex); }}
-      title="Right click to delete"
     >
       <div 
         className="circle-wrapper"
@@ -213,21 +192,9 @@ const HabitItem = ({
       </div>
 
       <div className="habit-label-container">
-        {isEditing ? (
-            <input 
-                autoFocus
-                className="habit-edit-input"
-                value={editText}
-                onChange={(e) => setEditText(e.target.value)}
-                onBlur={saveEdit}
-                onKeyDown={handleKeyDown}
-                onClick={(e) => e.stopPropagation()} 
-            />
-        ) : (
-            <span className="habit-name" onClick={startEditing}>
-                {name} <FaPen size={10} style={{opacity: 0.3, marginLeft: 4}}/>
-            </span>
-        )}
+        <span className="habit-name">
+            {name}
+        </span>
       </div>
 
     </div>

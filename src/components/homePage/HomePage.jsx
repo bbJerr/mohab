@@ -9,6 +9,7 @@ import Modal from "../newEntry/NewEntry";
 import ConfirmationModal from "../confirmationmodal/confirmationModal";
 import "./homepage.css";
 import Header from "../header/Header";
+import ManageHabitsModal from "./ManageHabitsModal";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -16,7 +17,9 @@ const HomePage = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteMode, setIsDeleteMode] = useState(false);
+
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [isManageHabitsOpen, setIsManageHabitsOpen] = useState(false);
 
   const user = auth.currentUser;
 
@@ -139,6 +142,17 @@ const HomePage = () => {
       <FullCalendar
         plugins={[dayGridPlugin, interactionPlugin]}
         initialView="dayGridMonth"
+        customButtons={{
+            manageHabits: {
+                text: 'Manage Habits',
+                click: () => setIsManageHabitsOpen(true),
+            },
+        }}
+        headerToolbar={{
+            left: 'title',
+            center: '',
+            right: 'manageHabits today prev,next' 
+        }}
         events={events}
         eventClick={handleEventClick}
         dateClick={handleDateClick}
@@ -151,7 +165,12 @@ const HomePage = () => {
       <ConfirmationModal
         isOpen={isConfirmModalOpen}
         onClose={handleCloseConfirmModal}
+
         onConfirm={handleDeleteEntry}
+      />
+      <ManageHabitsModal
+        isOpen={isManageHabitsOpen}
+        onClose={() => setIsManageHabitsOpen(false)}
       />
     </div>
   );
