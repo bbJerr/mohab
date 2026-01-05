@@ -3,7 +3,7 @@
 }
 
 .journal-page {
-  padding: 50px;
+  padding: 50px 100px;
   font-family: Arial, sans-serif;
 }
 
@@ -144,124 +144,230 @@
 .mood-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 20px;
   justify-content: center;
   margin-top: 1rem;
 }
 
-.mood-chip {
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid var(--text-primary);
-  background-color: transparent;
-  color: var(--text-primary);
+.mood-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  width: 90px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.mood-item:hover {
+  transform: translateY(-5px);
+}
+
+.mood-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  /* border-radius: 12px; */
+  overflow: visible; 
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mood-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease;
+}
+
+.mood-item.selected .mood-gif {
+  box-shadow: 0 0 0 3px var(--secondary), 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.mood-label {
   font-size: 0.9rem;
   text-transform: capitalize;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
 }
 
-.mood-chip:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-.mood-chip.selected {
-  background-color: var(--text-primary);
-  color: var(--background);
+.mood-item.selected .mood-label {
+  font-weight: 700;
+  color: var(--secondary);
 }
 
 
 /* Habit Tracker */
-.habit-tracker ul {
+.habits-container {
   padding: 0 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px; 
+  justify-content: center;
 }
 
-.habit-tracker li {
-  background-color: var(--primary);
-  border-radius: 10px;
-  max-width: 19rem;
-  padding: 20px;
-  position: relative;
+.habit-circle-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 8.4rem;
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  overflow: hidden;
-  word-break: break-word;
-  hyphens: auto;
-  box-sizing: border-box;
+  position: relative;
+  width: 140px; /* Accommodate larger circle */
+  transition: opacity 0.5s ease, filter 0.5s ease;
 }
 
-.habit-tracker li input[type="checkbox"] {
+.habit-circle-item.completed {
+  opacity: 0.8;
+  filter: grayscale(100%);
+}
+
+.circle-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Remove hover scale on wrapper, might interfere with ring hover logic if we scale just wrapper */
+}
+
+.progress-ring {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  appearance: none;
-  background-color: #fff;
-  border: 2px solid var(--text-primary);
-  border-radius: 4px;
-  outline: none;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg); /* Start top */
+  z-index: 10;
 }
 
-.habit-tracker li input[type="checkbox"]:checked::before {
-  content: "✔";
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.35s;
+  transform-origin: 50% 50%;
+  pointer-events: stroke; /* Ensure we catch events on the stroke */
+}
+
+/* New Inner Background */
+.circle-inner-bg {
+  position: absolute;
+  background-color: var(--primary); /* "circular background" */
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.circle-inner-bg:hover {
+  transform: scale(0.98);
+}
+
+.habit-percentage {
+  font-size: 1.5rem;
+  font-weight: bold;
   color: var(--text-primary);
-  font-size: 18px;
+  user-select: none;
 }
 
-.habit-tracker li input[type="checkbox"]::before {
-  content: "";
+.emoji-content-wrapper {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.add-habit-icon {
-  cursor: pointer;
-}
-
-/* Textarea in Habit Tracker */
-.habit-input,
-.habit-tracker textarea[type="text"] {
   width: 100%;
   height: 100%;
-  font-size: 1rem;
-  color: var(--text-primary);
-  background-color: transparent;
-  resize: none;
-  box-sizing: border-box;
-  padding: 10px;
 }
 
-.habit-tracker li .trash-icon {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  cursor: pointer;
-  color: #888;
-  opacity: 0;
+.habit-emoji {
+  font-size: 2rem !important; 
+  user-select: none;
   transition: opacity 0.3s ease;
 }
 
-.habit-tracker li:hover .trash-icon {
-  opacity: 1;
+.habit-emoji.faded {
+  opacity: 0.3;
 }
 
-.habit-tracker li .trash-icon:hover {
-  color: #ee6a6a;
+.check-overlay-icon {
+  position: absolute;
+  color: var(--secondary);
+  font-size: 2.5rem;
+  opacity: 0.9;
+  z-index: 20;
+  pointer-events: none; /* Let clicks pass through to container */
+}
+
+.habit-label-container {
+  margin-top: 15px;
+  text-align: center;
+  width: 100%;
+  min-height: 24px;
+}
+
+.habit-name {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  word-break: break-word;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.habit-edit-input {
+  width: 100%;
+  text-align: center;
+  font-family: var(--main-font);
+  font-size: 1.1rem;
+  border: none;
+  border-bottom: 2px solid var(--secondary);
+  background: transparent;
+  color: var(--text-primary);
+  padding: 2px;
+}
+
+.new-habit-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+}
+
+.new-habit-area {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px dashed var(--secondary);
+  background: transparent;
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--text-primary);
+  resize: none;
+  font-size: 1rem;
+}
+
+.add-habit-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px dashed var(--secondary);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-habit-btn-container:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.add-habit-icon {
+  color: var(--secondary);
 }
 
 .btn-2 {

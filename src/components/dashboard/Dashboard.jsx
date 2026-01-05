@@ -7,6 +7,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { auth, db } from "../../config/firebase";
 import Header from "../header/Header";
 import "./dashboard.css";
+import LoadingGif from "../../images/mohab-loading.gif";
 
 const MOOD_SCORES = {
     "happy": 5,
@@ -159,7 +160,9 @@ const Dashboard = () => {
         return (
             <div className="dashboard-container">
                 <Header />
-                <div className="loading-container">Loading Dashboard...</div>
+                <div className="loading-container">
+                    <img src={LoadingGif} alt="Loading..." className="loading-gif" />
+                </div>
             </div>
         );
     }

@@ -8,11 +8,38 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { auth, db } from "../../config/firebase";
 import "./journalPage.css";
 import Header from "../header/Header";
+import LoadingGif from "../../images/mohab-loading.gif";
+import MoodItem from "./MoodItem";
+import HabitItem from "./HabitItem";
+
+import happyGif from "../../images/mood-gifs/happy.gif";
+import productiveGif from "../../images/mood-gifs/productive.gif";
+import inspiredGif from "../../images/mood-gifs/inspired.gif";
+import calmGif from "../../images/mood-gifs/calm.gif";
+import neutralGif from "../../images/mood-gifs/neutral.gif";
+import sadGif from "../../images/mood-gifs/sad.gif";
+import tiredGif from "../../images/mood-gifs/tired.gif";
+import sickGif from "../../images/mood-gifs/sick.gif";
+import stressedGif from "../../images/mood-gifs/stressed.gif";
+import angryGif from "../../images/mood-gifs/angry.gif";
 
 const MOODS = [
   "happy", "productive", "inspired", "calm", "neutral", 
   "sad", "tired", "sick", "stressed", "angry"
 ];
+
+const MOOD_GIFS = {
+  happy: happyGif,
+  productive: productiveGif,
+  inspired: inspiredGif,
+  calm: calmGif,
+  neutral: neutralGif,
+  sad: sadGif,
+  tired: tiredGif,
+  sick: sickGif,
+  stressed: stressedGif,
+  angry: angryGif
+};
 
 const JournalPage = () => {
   const { date } = useParams();
@@ -163,10 +190,9 @@ const JournalPage = () => {
     }
   };
 
-  const handleToggleHabit = (index) => {
-    const updatedHabits = habits.map((habit, i) =>
-      i === index ? { ...habit, completed: !habit.completed } : habit
-    );
+  const handleUpdateHabit = (index, updates) => {
+    const updatedHabits = [...habits];
+    updatedHabits[index] = { ...updatedHabits[index], ...updates };
     setHabits(updatedHabits);
     saveToFirestore({ habits: updatedHabits });
   };
@@ -182,37 +208,6 @@ const JournalPage = () => {
     saveToFirestore({ mood: selectedMood });
   };
 
-  const handleHabitEdit = (index) => {
-    setEditingHabitIndex(index);
-  };
-
-  const handleHabitChange = (index, value) => {
-    if (value.length <= MAX_CHARACTERS) {
-      const updatedHabits = [...habits];
-      updatedHabits[index].text = value;
-      setHabits(updatedHabits);
-    } else {
-      alert(`Habit text must be less than or equal to ${MAX_CHARACTERS} characters.`);
-    }
-  };
-
-  const handleHabitBlur = (index) => {
-    if (editingHabitIndex !== null) {
-      if (habits[index].text.trim() === "") {
-        handleRemoveHabit(index);
-      } else {
-        saveToFirestore({ habits });
-      }
-      setEditingHabitIndex(null);
-    }
-  };
-
-  const handleHabitKeyPress = (event, index) => {
-    if (event.key === "Enter") {
-      handleHabitBlur(index);
-    }
-  };
-
   const handleJournalEntryChange = (value) => {
     setJournalEntry(value);
   };
@@ -221,11 +216,15 @@ const JournalPage = () => {
       saveToFirestore({ entry: journalEntry });
   };
 
+
+
   if (loading) {
       return (
           <div className="whole-page">
             <Header />
-            <div className="loading-container" style={{display:'flex', justifyContent:'center', marginTop:'50px'}}>Loading...</div>
+            <div className="loading-container" style={{display:'flex', justifyContent:'center', alignItems:'center'}}>
+               <img src={LoadingGif} alt="Loading..." className="loading-gif" />
+            </div>
           </div>
       )
   }
@@ -306,78 +305,62 @@ const JournalPage = () => {
               <label className="heading">Mood Tracker</label>
               <div className="mood-grid">
                 {MOODS.map((m) => (
-                  <button
+                  <MoodItem
                     key={m}
-                    className={`mood-chip ${mood === m ? "selected" : ""}`}
-                    onClick={() => handleMoodClick(m)}
-                  >
-                    {m}
-                  </button>
+                    mood={m}
+                    gifSrc={MOOD_GIFS[m]}
+                    isSelected={mood === m}
+                    onClick={handleMoodClick}
+                  />
                 ))}
               </div>
             </div>
             <div className="habit-tracker">
               <label className="heading">Habit Tracker</label>
-              <ul>
-                {habits.map((habit, index) => (
-                  <li key={index} className="habit-item">
-                    {editingHabitIndex === index ? (
-                      <textarea
-                        value={habit.text}
-                        onChange={(e) =>
-                          handleHabitChange(index, e.target.value)
-                        }
-                        onBlur={() => handleHabitBlur(index)}
-                        onKeyPress={(e) => handleHabitKeyPress(e, index)}
-                        className="habit-input"
-                      />
-                    ) : (
-                      <>
-                        <input
-                          type="checkbox"
-                          checked={habit.completed}
-                          onChange={() => handleToggleHabit(index)}
-                        />
-                        <span
-                          onClick={() => handleHabitEdit(index)}
-                          style={{ cursor: "pointer" }}
-                        >
-                          {habit.text}
-                        </span>
-                        <FaTrash
-                          size={20}
-                          className="trash-icon"
-                          onClick={() => handleRemoveHabit(index)}
-                        />
-                      </>
-                    )}
-                  </li>
+              <div className="habits-container"> 
+                {habits
+                  .map((h, i) => ({ ...h, originalIndex: i }))
+                  .sort((a, b) => {
+                      if (a.completed === b.completed) return 0;
+                      return a.completed ? 1 : -1;
+                  })
+                  .map((habitWrapper) => (
+                    <HabitItem
+                        key={habitWrapper.originalIndex}
+                        habit={habitWrapper}
+                        originalIndex={habitWrapper.originalIndex}
+                        onUpdate={handleUpdateHabit}
+                        onDelete={handleRemoveHabit}
+                    />
                 ))}
+
                 {showNewHabitInput && habits.length < 9 && (
-                  <li className="new-habit-input">
+                   <div className="new-habit-wrapper">
                     <textarea
                       type="text"
+                      className="new-habit-area"
                       value={newHabit}
                       onChange={(e) => {
                         if (e.target.value.length <= MAX_CHARACTERS) {
                           setNewHabit(e.target.value);
                         }
                       }}
-                      placeholder="Add new habit"
+                      placeholder="Emoji + Name..."
                       onBlur={handleAddHabit}
+                      autoFocus
                     />
-                  </li>
+                   </div>
                 )}
                 {!showNewHabitInput && habits.length < 9 && (
-                  <li>
+                  <div className="add-habit-btn-container">
                     <FaPlus
                       size={24}
                       className="add-habit-icon"
                       onClick={() => setShowNewHabitInput(true)}
                     />
-                  </li>
+                  </div>
                 )}
-              </ul>
+              </div>
             </div>
           </div>
         </div>

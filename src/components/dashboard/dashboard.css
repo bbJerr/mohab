@@ -5,6 +5,8 @@
 
 .dashboard-content {
     padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .dashboard-title {
@@ -22,7 +24,7 @@
 }
 
 .chart-card {
-    background: rgba(255, 255, 255, 0.5); /* semi-transparent for glassmorphism context if needed, currently based on app style */
+    background: rgba(255, 255, 255, 0.5); 
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 20px;

@@ -29,7 +29,7 @@ const ResourcesPage = () => {
             title: "Sleep Hygiene Tips",
             excerpt: "Simple changes to your nightly routine that can drastically improve your sleep quality.",
             tag: "Health",
-            image: "https://www.sleepfoundation.org/wp-content/uploads/2009/04/healthy-sleep-tips-1.jpg",
+            image: "https://images.unsplash.com/photo-1688382575764-8a6a65d3821e?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
             link: "https://www.sleepfoundation.org/sleep-hygiene"
         },
         {
@@ -39,7 +39,48 @@ const ResourcesPage = () => {
             tag: "Mental Health",
             image: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
             link: "https://www.healthline.com/health/mental-health/how-to-cope-with-anxiety"
+        },
+        {
+            id: 5,
+            title: "The Importance of Self-Care",
+            excerpt: "Why taking time for yourself is essential for mental, emotional, and physical well-being.",
+            tag: "Wellness",
+            image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            link: "https://www.verywellmind.com/self-care-strategies-overall-stress-reduction-3144729"
+        },
+        {
+            id: 6,
+            title: "How Gratitude Improves Mental Health",
+            excerpt: "Learn how practicing gratitude can boost happiness, resilience, and emotional balance.",
+            tag: "Mental Health",
+            image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            link: "https://greatergood.berkeley.edu/article/item/how_gratitude_changes_you_and_your_brain"
+        },
+        {
+            id: 7,
+            title: "Building Healthy Morning Routines",
+            excerpt: "Start your day with intention using routines that support focus, energy, and well-being.",
+            tag: "Productivity",
+            image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            link: "https://www.healthline.com/health/healthy-morning-routine"
+        },
+        {
+            id: 8,
+            title: "The Benefits of Daily Movement",
+            excerpt: "How simple physical activity can improve mood, reduce stress, and support long-term health.",
+            tag: "Health",
+            image: "https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            link: "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+        },
+        {
+            id: 9,
+            title: "Digital Detox Tips",
+            excerpt: "Learn how to disconnect from screens, reduce stress, and improve your focus with simple daily habits.",
+            tag: "Wellness",
+            image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0",
+            link: "https://www.healthline.com/health/digital-detox"
         }
+
     ];
 
     const videos = [
@@ -57,25 +98,46 @@ const ResourcesPage = () => {
             id: 3,
             title: "The Science of Habits",
             embedId: "AdKUJxjn-R8" 
+        },
+        {
+            id: 4,
+            title: "The Power of Positive Thinking",
+            embedId: "AdKUJxjn-R8" 
+        },
+        {
+            id: 5,
+            title: "Guided Morning Meditation for Positivity",
+            embedId: "inpok4MKVLM"
+        },
+        {
+            id: 6,
+            title: "Boost Your Productivity - 5 Tips",
+            embedId: "lHfjvYzr-3g"
+        },
+        {
+            id: 7,
+            title: "Relaxing Music for Stress Relief",
+            embedId: "2OEL4P1Rz04"
         }
     ];
 
     useEffect(() => {
-        const fetchQuote = async () => {
-            try {
-                const response = await fetch("https://api.quotable.io/random?tags=wisdom|happiness|inspirational");
-                if (response.ok) {
-                    const data = await response.json();
-                    setQuote({ content: data.content, author: data.author });
-                }
-            } catch (error) {
-                console.log("Using default quote due to fetch error.");
-            } finally {
-                setLoadingQuote(false);
-            }
-        };
+    const fetchQuote = async () => {
+        try {
+        const response = await fetch("https://quoteslate.vercel.app/api/quotes/random");
+        const data = await response.json();
+        setQuote({
+            content: data.quote,
+            author: data.author || "Unknown"
+        });
+        } catch (error) {
+        console.error("Quote fetch failed:", error);
+        } finally {
+        setLoadingQuote(false);
+        }
+    };
 
-        fetchQuote();
+    fetchQuote();
     }, []);
 
     return (

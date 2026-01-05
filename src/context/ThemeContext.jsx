@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const ThemeContext = createContext();
 
@@ -12,9 +13,20 @@ export const ThemeProvider = ({ children }) => {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
+  const location = useLocation();
+
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
+    const lightModePaths = ['/', '/auth', '/habit-setup'];
+
+    if (lightModePaths.includes(location.pathname)) {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.setAttribute('data-theme', theme);
+    }
+  }, [theme, location]);
+
+  useEffect(() => {
     localStorage.setItem('app-theme', theme);
   }, [theme]);
 

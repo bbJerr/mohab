@@ -52,7 +52,7 @@
 }
 
 .resource-card {
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.4);
     border-radius: 15px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -136,7 +136,10 @@
 
 .video-info {
   padding: 15px;
-  background: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.4);
+  min-height: 75px;
+  display: flex;
+  align-items: center;
 }
 
 .video-info h3 {
@@ -162,5 +165,10 @@
     
     .resources-title {
         font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        text-align: center;
     }
 }

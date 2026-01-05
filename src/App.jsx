@@ -12,6 +12,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import "./App.css";
 
 import HabitSetup from "./components/auth/HabitSetup";
+import LoadingGif from "./images/mohab-loading.gif";
 
 const App = () => {
   const [isAuth, setIsAuth] = useState(false);
@@ -30,16 +31,18 @@ const App = () => {
     return () => unsubscribe();
   }, []);
 
+
+
   if (loading) {
     return (
       <div className="loading-container">
-        <div className="spinner"></div>
+        <img src={LoadingGif} alt="Loading..." className="loading-gif" />
       </div>
     );
   }
   return (
-    <ThemeProvider>
-      <Router>
+    <Router>
+      <ThemeProvider>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route 
@@ -62,8 +65,8 @@ const App = () => {
           element={isAuth ? <ResourcesPage /> : <Navigate to="/auth" />} 
           />
         </Routes>
-      </Router>
-    </ThemeProvider>
+      </ThemeProvider>
+    </Router>
   );
 };
 

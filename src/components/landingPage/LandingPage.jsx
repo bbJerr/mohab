@@ -16,7 +16,7 @@ export const LandingPage = () => {
     <div className="grid-background">
       <div className="landing-page-content">
         <img src="/mohab-logo-final.png" alt="mohab logo" />
-        <button onClick={() => navigate("/auth")} className="btn"><span>start journal entry</span></button>
+        <button onClick={() => navigate("/auth")} className="btn"><span>start your journey</span></button>
       </div>
     </div>
   );
