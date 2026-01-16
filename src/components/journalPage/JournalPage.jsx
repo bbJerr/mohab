@@ -171,7 +171,8 @@ const JournalPage = () => {
               onChange={(e) => handleJournalEntryChange(e.target.value)}
               onBlur={handleJournalEntryBlur}
               placeholder="Title / Summary..."
-              className="entry-title-input"  
+              className="entry-title-input"
+              maxLength={60}
             />
             <h3>Journal Entry for {date}</h3>
           </div>

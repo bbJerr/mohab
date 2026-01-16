@@ -10,6 +10,7 @@ import ConfirmationModal from "../confirmationmodal/confirmationModal";
 import "./homepage.css";
 import Header from "../header/Header";
 import ManageHabitsModal from "./ManageHabitsModal";
+import AlertModal from "../alert/AlertModal";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -20,6 +21,9 @@ const HomePage = () => {
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isManageHabitsOpen, setIsManageHabitsOpen] = useState(false);
+
+  const [alertMessage, setAlertMessage] = useState("");
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
 
   const user = auth.currentUser;
 
@@ -38,6 +42,7 @@ const HomePage = () => {
                title: data.entry || "Mood Log", 
                start: date,
                end: date,
+               // Make events unclickable in delete mode if cleaner, otherwise handle in click
              });
           }
         });
@@ -49,6 +54,11 @@ const HomePage = () => {
 
     fetchEvents();
   }, [user]);
+
+  const showAlert = (message) => {
+    setAlertMessage(message);
+    setIsAlertOpen(true);
+  };
 
   const handleEventClick = (info) => {
     const eventDate = info.event.id; 
@@ -63,11 +73,22 @@ const HomePage = () => {
 
   const handleDateClick = (info) => {
     if (isDeleteMode) return;
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const todayStr = `${year}-${month}-${day}`;
+
+    if (info.dateStr > todayStr) {
+      showAlert("You cannot create a journal entry for a future date.");
+      return;
+    }
     
     const existingEvent = events.find(e => e.start === info.dateStr);
 
     if (existingEvent) {
-      alert("A journal entry already exists for this date. Click the event to view/edit.");
+      showAlert("A journal entry already exists for this date. Click the event to view/edit.");
     } else {
       setSelectedDate(info.dateStr);
       setIsModalOpen(true);
@@ -120,7 +141,7 @@ const HomePage = () => {
           );
           setIsConfirmModalOpen(false);
           setIsDeleteMode(false);
-          alert(`Journal entry for ${selectedDate} deleted.`);
+          showAlert(`Journal entry for ${selectedDate} deleted.`);
       } catch (error) {
           console.error("Error deleting entry:", error);
       }
@@ -171,6 +192,11 @@ const HomePage = () => {
       <ManageHabitsModal
         isOpen={isManageHabitsOpen}
         onClose={() => setIsManageHabitsOpen(false)}
+      />
+      <AlertModal 
+        isOpen={isAlertOpen}
+        message={alertMessage}
+        onClose={() => setIsAlertOpen(false)}
       />
     </div>
   );

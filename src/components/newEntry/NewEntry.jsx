@@ -19,7 +19,11 @@ const NewEntry = ({ isOpen, onClose, onSave }) => {
           value={journalEntry}
           onChange={(e) => setJournalEntry(e.target.value)}
           placeholder="Write your journal entry here..."
+          maxLength={60}
         />
+        <div style={{fontSize: '0.8rem', textAlign: 'right', marginTop: '4px', color: '#888'}}>
+            {journalEntry.length}/60
+        </div>
         <div className="buttons">
           <button onClick={handleSave}>Add</button>
           <button onClick={onClose}>Cancel</button>
