@@ -156,6 +156,19 @@ const Dashboard = () => {
         fetchData();
     }, [user]);
 
+    const formatDateLabel = (dateStr) => {
+        if (!dateStr) return '';
+        // Parse YYYY-MM-DD manually to prevent timezone issues
+        const [year, month, day] = dateStr.split('-').map(Number);
+        const date = new Date(year, month - 1, day);
+        return date.toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+    };
+
     if (loading) {
         return (
             <div className="dashboard-container">
@@ -204,9 +217,16 @@ const Dashboard = () => {
                             <ResponsiveContainer>
                                 <LineChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
                                     <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
+                                    <XAxis 
+                                        dataKey="date" 
+                                        tick={{ fontSize: 12 }} 
+                                        interval="preserveStartEnd"
+                                    />
                                     <YAxis domain={[0, 5]} />
-                                    <Tooltip contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }} />
+                                    <Tooltip 
+                                        contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }}
+                                        labelFormatter={formatDateLabel}
+                                    />
                                     <Legend />
                                     <Line 
                                         type="monotone" 
@@ -228,9 +248,12 @@ const Dashboard = () => {
                             <ResponsiveContainer>
                                 <BarChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
                                     <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
+                                    <XAxis dataKey="date" angle={-30} textAnchor="end" height={60} tick={{ fontSize: 12 }} />
                                     <YAxis domain={[0, 100]} />
-                                    <Tooltip contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }} />
+                                    <Tooltip 
+                                        contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }}
+                                        labelFormatter={formatDateLabel}
+                                    />
                                     <Legend />
                                     <Bar dataKey="habitCompletion" fill="#82ca9d" name="Completion %" radius={[4, 4, 0, 0]} />
                                 </BarChart>
@@ -248,10 +271,20 @@ const Dashboard = () => {
                                     <XAxis dataKey="date" />
                                     <YAxis yAxisId="left" orientation="left" domain={[0, 5]} label={{ value: 'Mood', angle: -90, position: 'insideLeft' }} />
                                     <YAxis yAxisId="right" orientation="right" domain={[0, 100]} label={{ value: 'Habits %', angle: 90, position: 'insideRight' }} />
-                                    <Tooltip contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }} />
+                                    <Tooltip 
+                                        contentStyle={{ backgroundColor: 'var(--background)', borderRadius: '8px', color: 'var(--text-primary)' }}
+                                        labelFormatter={formatDateLabel}
+                                    />
                                     <Legend />
                                     <Area yAxisId="left" type="monotone" dataKey="moodScore" fill="#7c6758ff" stroke="#7c6758ff" fillOpacity={0.3} name="Mood Score" />
-                                    <Line yAxisId="right" type="monotone" dataKey="habitCompletion" stroke="#82ca9d" strokeWidth={2} name="Habit %" />
+                                    <Line 
+                                        yAxisId="right"
+                                        type="monotone"
+                                        dataKey="habitCompletion"
+                                        stroke="#82ca9d"
+                                        dot={{ r: 3 }}
+                                        name="Habit %"
+                                    />
                                 </ComposedChart>
                             </ResponsiveContainer>
                         </div>
