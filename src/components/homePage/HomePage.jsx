@@ -6,7 +6,7 @@ import interactionPlugin from "@fullcalendar/interaction";
 import { collection, getDocs, doc, setDoc, deleteDoc } from "firebase/firestore";
 import { auth, db } from "../../config/firebase";
 import Modal from "../newEntry/NewEntry";
-import ConfirmationModal from "../confirmationmodal/confirmationModal";
+import ConfirmationModal from "../confirmationmodal/ConfirmationModal";
 import "./homepage.css";
 import Header from "../header/Header";
 import ManageHabitsModal from "./ManageHabitsModal";
