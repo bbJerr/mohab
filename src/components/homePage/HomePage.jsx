@@ -7,7 +7,7 @@ import { collection, getDocs, doc, setDoc, deleteDoc } from "firebase/firestore"
 import { auth, db } from "../../config/firebase";
 import Modal from "../newEntry/NewEntry";
 import ConfirmationModal from "../confirmationmodal/ConfirmationModal";
-import "./homepage.css";
+import "./homePage.css";
 import Header from "../header/Header";
 import ManageHabitsModal from "./ManageHabitsModal";
 import AlertModal from "../alert/AlertModal";
