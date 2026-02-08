@@ -95,14 +95,12 @@
         padding: 10px 5px;
     }
 
-    /* First 3 items: 3 in a row -> each takes 2/6 columns */
     .stat-item:nth-child(1),
     .stat-item:nth-child(2),
     .stat-item:nth-child(3) {
         grid-column: span 2;
     }
 
-    /* Last 2 items: 2 in a row -> each takes 3/6 columns */
     .stat-item:nth-child(4),
     .stat-item:nth-child(5) {
         grid-column: span 3;

@@ -12,7 +12,7 @@
   background-size: contain;
   animation: moveGrid 5s linear infinite;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,6 +60,10 @@
 }
 
 @media (max-width: 768px) {
+  .landing-page-content img {
+    width: 80%;
+  }
+
   .grid-background {
     background-size: cover;
   }

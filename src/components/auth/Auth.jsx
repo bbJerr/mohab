@@ -62,8 +62,11 @@ const AuthPage = (props) => {
 
     useEffect(() => {
         document.documentElement.style.setProperty('--sidebar-width', '0px');
+        const originalPaddingBottom = document.body.style.paddingBottom;
+        document.body.style.paddingBottom = '0px';
         return () => {
              document.documentElement.style.setProperty('--sidebar-width', '80px');
+             document.body.style.paddingBottom = originalPaddingBottom;
         }
     }, []);
 

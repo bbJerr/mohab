@@ -36,9 +36,12 @@ const HabitSetup = () => {
     // Reset sidebar width for this page
     React.useEffect(() => {
         document.documentElement.style.setProperty('--sidebar-width', '0px');
+        const originalPaddingBottom = document.body.style.paddingBottom;
+        document.body.style.paddingBottom = '0px';
+
         return () => {
-             // Optional: reset to default if leaving, but next page (Home) will set it correctly via Header
              document.documentElement.style.setProperty('--sidebar-width', '80px');
+             document.body.style.paddingBottom = originalPaddingBottom;
         }
     }, []);
 

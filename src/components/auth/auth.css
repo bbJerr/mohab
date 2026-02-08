@@ -142,3 +142,38 @@
     text-decoration: underline;
     cursor: pointer;
 }
+
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 100px 0; }
+}
+
+.grid-background {
+    background-image: url('/grid.png');
+    background-size: contain;
+    animation: moveGrid 5s linear infinite;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .register-container {
+        width: 90%;
+        max-width: 400px;
+        padding: 2rem;
+    }
+
+    .input-field,
+    .sign-in-button,
+    .google-sign-in-button {
+        width: 100%;
+    }
+    
+    .error-message {
+        max-width: 100%;
+    }
+}
